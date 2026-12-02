@@ -1,0 +1,42 @@
+use aoc2026::read_input;
+use core::fmt::Display;
+
+const RED: u8 = 0;
+const ORANGE: u8 = 1;
+const YELLOW: u8 = 2;
+const GREEN: u8 = 3;
+const BLUE: u8 = 4;
+const VIOLET: u8 = 5;
+
+fn part1(input: &str) -> impl Display {
+    let mut current = 0u8;
+    let mut total = 0u64;
+
+    for c in input.chars() {
+        let next_ind = match c {
+            'r' => RED,
+            'o' => ORANGE,
+            'y' => YELLOW,
+            'g' => GREEN,
+            'b' => BLUE,
+            'v' => VIOLET,
+            other => panic!("unexpected char {other:?}"),
+        };
+        let mut steps = next_ind as i16 - current as i16;
+        if steps <= 0 { steps += 6; }
+        total += steps as u64;
+        current = next_ind;
+    }
+
+    total
+}
+
+fn part2(_input: &str) -> impl Display {
+    0
+}
+
+fn main() {
+    let input = read_input(2);
+    println!("Part 1: {}", part1(&input));
+    println!("Part 2: {}", part2(&input));
+}
