@@ -1,3 +1,5 @@
+use std::char;
+
 /// # Panics
 /// Panics if cant find input for the specified day
 pub fn read_input(day: u8) -> String {
@@ -25,4 +27,12 @@ where
 pub fn parse_u64(input: &str) -> impl Iterator<Item = u64> + '_
 {
     lines(input).map(|l| l.parse().expect("failed to parse line"))
+}
+
+pub fn grid(input: &str) -> Vec<Vec<char>> {
+    let mut out = vec![];
+    for line in lines(input) {
+        out.push(line.chars().collect());
+    }
+    out
 }
