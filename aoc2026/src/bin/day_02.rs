@@ -1,6 +1,5 @@
 use aoc2026::read_input;
 use core::fmt::Display;
-use std::vec;
 
 const RED: u8 = 0;
 const ORANGE: u8 = 1;

@@ -24,7 +24,7 @@ fn part1(input: &str) -> impl Display {
 }
 
 fn part2(input: &str) -> impl Display {
-    let mut counts = get_ordered_counts(input);
+    let counts = get_ordered_counts(input);
     let last_three = counts.get(counts.len() - 3..).expect("need at least 3 values");
 
     last_three[0].0 * last_three[1].0 * last_three[2].0
